@@ -1,0 +1,7 @@
+index=attack_lab EventCode=3 DestinationPort=3389
+| stats count min(_time) as inicio max(_time) as fim by SourceIp
+| eval duracao = fim - inicio
+| where count > 10 AND duracao < 600
+| convert ctime(inicio) ctime(fim)
+| iplocation SourceIp
+| table SourceIp City Country count inicio fim duracao
