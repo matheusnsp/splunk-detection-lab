@@ -11,8 +11,8 @@ Praticar o trabalho de um analista SOC: investigar logs, identificar o rastro de
 | ATT&CK | Detecção | Fonte de log | Status |
 |---|---|---|---|
 | [T1110.001](https://attack.mitre.org/techniques/T1110/001/) | [Força bruta via RDP](detections/T1110.001-rdp-brute-force/) | Sysmon (Event ID 3) | ✅ Concluída |
-| [T1003.001](https://attack.mitre.org/techniques/T1003/001/) | Dump de memória do LSASS | Sysmon | 🔜 Próxima |
-| [T1059.001](https://attack.mitre.org/techniques/T1059/001/) | PowerShell codificado/ofuscado | Sysmon / PowerShell | 🔜 Planejada |
+| [T1003.001](https://attack.mitre.org/techniques/T1003/001/) | [Dump de memória do LSASS](detections/T1003.001-lsass-access/) | Sysmon (Event ID 10) | ✅ Concluída |
+| [T1059.001](https://attack.mitre.org/techniques/T1059/001/) | PowerShell codificado/ofuscado | Sysmon / PowerShell | 🔜 Próxima |
 | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | Tarefa agendada para persistência | Windows Security | 🔜 Planejada |
 | [T1547.001](https://attack.mitre.org/techniques/T1547/001/) | Persistência por chave Run no registro | Sysmon | 🔜 Planejada |
 
@@ -44,8 +44,12 @@ splunk-detection-lab/
 │   ├── README.md        # como subir o ambiente e importar os dados
 │   └── props.conf       # configuração de parsing
 └── detections/
-    └── T1110.001-rdp-brute-force/
-        ├── README.md    # writeup da detecção
+    ├── T1110.001-rdp-brute-force/
+    │   ├── README.md    # writeup da detecção
+    │   ├── detection.spl
+    │   └── img/
+    └── T1003.001-lsass-access/
+        ├── README.md
         ├── detection.spl
         └── img/
 ```

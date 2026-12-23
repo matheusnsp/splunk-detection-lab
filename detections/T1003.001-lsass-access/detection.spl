@@ -1,0 +1,4 @@
+index=attack_lab EventCode=10 TargetImage="*lsass.exe"
+    NOT SourceImage IN ("C:\\Windows\\system32\\wininit.exe", "C:\\Windows\\system32\\services.exe", "C:\\Windows\\system32\\csrss.exe", "C:\\Windows\\system32\\svchost.exe")
+    GrantedAccess IN ("0x1410", "0x1fffff")
+| stats count values(GrantedAccess) by SourceImage
